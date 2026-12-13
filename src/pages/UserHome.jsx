@@ -76,9 +76,16 @@ export default function UserHome() {
   };
 
   const addMonto=async()=>{
-    
+    if(!subCollection) return;
+
     if(!validateMonto(valuesMonto)){
-      await addDoc(subCollection,valuesMonto)
+      const sanitizedMonto = {
+        ...valuesMonto,
+        titulo: valuesMonto.titulo.trim(),
+        desc: valuesMonto.desc.trim(),
+        cantidad: Number(valuesMonto.cantidad),
+      };
+      await addDoc(subCollection, sanitizedMonto)
       setValuesMonto({
         titulo:'',
         desc:'',

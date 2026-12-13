@@ -1,100 +1,72 @@
-# MyApp2
+# GestCX — Gestor de Gastos
 
-## Framework7 CLI Options
+![React](https://img.shields.io/badge/React-18.2-61DAFB?style=for-the-badge&logo=react&logoColor=black)
+![Vite](https://img.shields.io/badge/Vite-3.1-646CFF?style=for-the-badge&logo=vite&logoColor=white)
+![Firebase](https://img.shields.io/badge/Firebase-9.9-FFCA28?style=for-the-badge&logo=firebase&logoColor=black)
+![MUI](https://img.shields.io/badge/Material%20UI-5.10-007FFF?style=for-the-badge&logo=mui&logoColor=white)
+![Chart.js](https://img.shields.io/badge/Chart.js-3.9-FF6384?style=for-the-badge&logo=chartdotjs&logoColor=white)
+![Framework7](https://img.shields.io/badge/Framework7-7.0-EE350F?style=for-the-badge&logo=framework7&logoColor=white)
 
-Framework7 app created with following options:
+> **Proyecto final de secundaria** realizado para egresar como **Técnico en Informática**.
 
-```
-{
-  "cwd": "C:\\Users\\user\\Desktop\\appFinal2",
-  "type": [
-    "cordova"
-  ],
-  "name": "MyApp2",
-  "pkg": "io.framework7.myapp",
-  "framework": "react",
-  "template": "blank",
-  "cssPreProcessor": false,
-  "bundler": "vite",
-  "cordova": {
-    "folder": "cordova",
-    "platforms": [
-      "ios",
-      "android"
-    ],
-    "plugins": [
-      "cordova-plugin-statusbar",
-      "cordova-plugin-keyboard",
-      "cordova-plugin-splashscreen"
-    ]
-  },
-  "theming": {
-    "customColor": false,
-    "color": "#007aff",
-    "darkTheme": false,
-    "iconFonts": true,
-    "fillBars": false
-  },
-  "customBuild": false
-}
-```
+**GestCX** es una aplicación web para la administración personal de presupuestos y gastos. Permite crear distintos montos o categorías de presupuesto, registrar movimientos (gastos y recargas) y visualizar la evolución de los últimos movimientos en gráficos interactivos.
 
-## Install Dependencies
+---
 
-First of all we need to install dependencies, run in terminal
-```
-npm install
-```
+## Contexto y Nota de Mantenimiento
 
-## NPM Scripts
+Este proyecto fue **diseñado y programado originalmente a mano** en mi último año de secundaria (antes de la masificación de las herramientas de IA generativa), utilizando React, Firebase y la plantilla de Framework7 + Vite solicitada por la materia.
 
-* 🔥 `start` - run development server
-* 🔧 `dev` - run development server
-* 🔧 `build` - build web app for production
-* 📱 `build-cordova` - build cordova app
-* 📱 `build-cordova-ios` - build cordova iOS app
-* 📱 `cordova-ios` - run dev build cordova iOS app
-* 📱 `build-cordova-android` - build cordova Android app
-* 📱 `cordova-android` - run dev build cordova Android app
+Posteriormente, para incorporarlo a mi portfolio y habilitar su despliegue en producción, se realizó un **reacondicionamiento puntual asistido con IA**, conservando intacta la arquitectura, lógica de negocio y diseño original:
+- Corrección de imports sensibles a mayúsculas/minúsculas para builds en Linux/Vercel.
+- Configuración de `vite.config.js` (`dist/` como salida web y `envDir` en raíz) y `vercel.json` para rutas SPA.
+- Resolución de bugs de estado, validaciones y sincronización de sesión con Firebase Auth.
+- Ajustes de reset CSS y espaciados con unidades relativas (`rem`/`em`).
 
-## Vite
+---
 
-There is a [Vite](https://vitejs.dev) bundler setup. It compiles and bundles all "front-end" resources. You should work only with files located in `/src` folder. Vite config located in `vite.config.js`.
-## Cordova
+## Funcionalidades
 
-Cordova project located in `cordova` folder. You shouldn't modify content of `cordova/www` folder. Its content will be correctly generated when you call `npm run cordova-build-prod`.
+- **Autenticación de usuarios:** Registro e inicio de sesión con correo y contraseña mediante Firebase Authentication.
+- **Gestión de montos:** Creación y listado de presupuestos por categoría (*Compras*, *Productos*, *Destinado*).
+- **Registro de movimientos:** Alta de **Gastos** y **Recargas** con validación de saldo disponible y actualización en Firestore.
+- **Visualización gráfica:** Gráfico de línea con la evolución de los últimos movimientos usando `Chart.js`.
+- **Rutas protegidas:** Control de acceso según estado de sesión.
 
+---
 
+## Stack Tecnológico
 
+- **Frontend:** React 18, React Router DOM 6, Framework7 React
+- **Estilos:** Material UI (MUI 5), Emotion (`@emotion/styled`), CSS3
+- **Gráficos y Fechas:** Chart.js, `react-chartjs-2`, Day.js
+- **Backend / BaaS:** Firebase Authentication & Cloud Firestore
+- **Bundler y Deploy:** Vite 3, Vercel
 
+---
 
-## Assets
+## Instalación y Uso Local
 
-Assets (icons, splash screens) source images located in `assets-src` folder. To generate your own icons and splash screen images, you will need to replace all assets in this directory with your own images (pay attention to image size and format), and run the following command in the project directory:
+1. **Clonar el repositorio e instalar dependencias:**
+   ```bash
+   git clone https://github.com/carlex74/GestCx.git
+   cd GestCx
+   npm install
+   ```
 
-```
-framework7 assets
-```
+2. **Configurar variables de entorno:**
+   Crear un archivo `.env.local` en la raíz del proyecto con las credenciales de tu proyecto de Firebase:
+   ```env
+   VITE_FIREBASE_API_KEY=tu_api_key
+   VITE_FIREBASE_AUTH_DOMAIN=tu_auth_domain
+   VITE_FIREBASE_PROJECT_ID=tu_project_id
+   VITE_FIREBASE_STORAGE_BUCKET=tu_storage_bucket
+   VITE_FIREBASE_MESSAGING_SENDER_ID=tu_messaging_sender_id
+   VITE_FIREBASE_APP_ID=tu_app_id
+   ```
 
-Or launch UI where you will be able to change icons and splash screens:
-
-```
-framework7 assets --ui
-```
-
-
-
-## Documentation & Resources
-
-* [Framework7 Core Documentation](https://framework7.io/docs/)
-
-* [Framework7 React Documentation](https://framework7.io/react/)
-
-* [Framework7 Icons Reference](https://framework7.io/icons/)
-* [Community Forum](https://forum.framework7.io)
-
-## Support Framework7
-
-Love Framework7? Support project by donating or pledging on:
-- Patreon: https://patreon.com/framework7
-- OpenCollective: https://opencollective.com/framework7
+3. **Ejecutar en desarrollo o generar build de producción:**
+   ```bash
+   npm run dev
+   npm run build
+   ```

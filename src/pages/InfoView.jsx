@@ -97,21 +97,28 @@ export default function InfoView() {
 
         let dataLabels=[];
 
+        if (!subDoc) return;
+
         if (!validateGasto(values,montoInfo.cantidad)) {
-            const operacion = values.tipo === 'GASTO' ? Number(montoInfo.cantidad) - Number(values.cantidad) : Number(montoInfo.cantidad) + Number(values.cantidad);
+            const sanitizedMovimiento = {
+                ...values,
+                desc: values.desc.trim(),
+                cantidad: Number(values.cantidad),
+            };
+            const operacion = sanitizedMovimiento.tipo === 'GASTO' ? Number(montoInfo.cantidad) - sanitizedMovimiento.cantidad : Number(montoInfo.cantidad) + sanitizedMovimiento.cantidad;
             const currentLabels = montoInfo.dataLabels || [];
             if (comparisonFecha(fecha,movimientos[0]?.fecha)){
                 dataLabels = currentLabels.map((item, idx) =>
                     idx === currentLabels.length - 1
-                        ? { ...item, y: Number(item.y) + Number(values.cantidad) }
+                        ? { ...item, y: Number(item.y) + sanitizedMovimiento.cantidad }
                         : item
                 );
             }else if(currentLabels.length>8){
-                dataLabels = [...currentLabels.slice(1), { x: values.fecha, y: values.cantidad }];
+                dataLabels = [...currentLabels.slice(1), { x: sanitizedMovimiento.fecha, y: sanitizedMovimiento.cantidad }];
             }else{
-                 dataLabels = [...currentLabels, { x: values.fecha, y: values.cantidad }];
+                 dataLabels = [...currentLabels, { x: sanitizedMovimiento.fecha, y: sanitizedMovimiento.cantidad }];
             }
-            const data = { movimientos: [values,...movimientos], cantidad: operacion, dataLabels };
+            const data = { movimientos: [sanitizedMovimiento,...movimientos], cantidad: operacion, dataLabels };
             await updateDoc(subDoc, data).then(e => {
                 setvalues({
                     desc: '',
